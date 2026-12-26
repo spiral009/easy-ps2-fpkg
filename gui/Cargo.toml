@@ -1,0 +1,19 @@
+[package]
+name = "ps2fpkg-gui"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Windows desktop app for easy-ps2-fpkg"
+publish = false
+
+[dependencies]
+eframe = "0.38.1"
+image = { version = "0.25.10", default-features = false, features = ["bmp", "jpeg", "png", "webp"] }
+lucide-icons = "1.96.0"
+rfd = "0.18.0"
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

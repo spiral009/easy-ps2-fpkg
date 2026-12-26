@@ -13,6 +13,10 @@ ps2fpkg "God of War (USA).iso"
 
 There's also a **Material You** Android app (`src/ps2fpkg.android`) — tap-to-convert with chip-based options (emulator core, resolution, upscale, display mode, multitap), file/folder pickers, custom game icon & background, and a live log. Builds for **arm64-v8a (armv8)** and **armeabi-v7a (armv7)**. It runs the same `Ps2Fpkg.Core` engine as the CLI. Grab `ps2fpkg-android.apk` from [Releases](../../releases) (sideload; needs "All files access").
 
+## Windows desktop app
+
+`gui/` is a small Windows window over the same converter: pick a game, optionally set its square icon, background and loading screen, and convert. Available in 8 languages. It is built from source for now — see [`gui/README.md`](gui/README.md).
+
 ## Get it
 
 Grab the binary for your platform from [**Releases**](../../releases) and run it — it bundles its own runtime, nothing to install:
