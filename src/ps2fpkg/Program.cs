@@ -45,6 +45,7 @@ internal static class Program
                 case "--lua": o.Lua = Next(a, ref i); break;
                 case "--icon": o.IconPath = Next(a, ref i); break;
                 case "--bg": case "--background": o.BackgroundPath = Next(a, ref i); break;
+                case "--loading": o.LoadingPath = Next(a, ref i); break;
                 case "--auto-art": o.AutoArt = true; break;
                 case "--config": o.ConfigFile = Next(a, ref i); break;
                 case "--threads": o.MaxThreads = int.Parse(Next(a, ref i)); break;
@@ -89,6 +90,7 @@ Usage:
       --auto-art        fetch official box art by serial and use it as icon0 + pic1
       --icon FILE       custom icon0.png (512x512); overrides --auto-art
       --bg FILE         custom background pic1.png (1920x1080); overrides --auto-art
+      --loading FILE    custom pic0.png (1920x1080); defaults to the --bg image
 
   Advanced:
       --assets DIR      use emulator assets in DIR (skip auto-download)

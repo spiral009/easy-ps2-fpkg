@@ -24,6 +24,7 @@ namespace Ps2Fpkg
         public string Title;
         public string Uprender, Upscale, DisplayMode, Multitap, Lua, ConfigFile;
         public string IconPath, BackgroundPath;   // custom icon0.png / pic1.png for the game
+        public string LoadingPath;                 // custom pic0.png; defaults to the background
         public bool AutoArt;                       // fetch official box art (by serial) for icon0 + pic1
         public int MaxThreads;                     // cap parallelism to reduce heat (0 = all cores)
         public List<string> Set = new List<string>();
@@ -228,6 +229,12 @@ namespace Ps2Fpkg
                 File.Copy(o.BackgroundPath, Path.Combine(sceSys, "pic1.png"), true);
                 File.Copy(o.BackgroundPath, Path.Combine(sceSys, "pic0.png"), true);
                 log("Custom background applied.");
+            }
+            // Applied last so it wins over both --auto-art and the copy made from --bg.
+            if (!string.IsNullOrEmpty(o.LoadingPath) && File.Exists(o.LoadingPath))
+            {
+                File.Copy(o.LoadingPath, Path.Combine(sceSys, "pic0.png"), true);
+                log("Custom loading image applied.");
             }
 
             string sfoPath = Path.Combine(proj, "sce_sys", "param.sfo");
